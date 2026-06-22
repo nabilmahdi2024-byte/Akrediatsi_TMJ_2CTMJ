@@ -83,7 +83,79 @@ $pct = $criterion->progressPercentage ?? 67;
     </div>
 </div>
 
-{{-- ══ FILTER TABS ══ --}}
+{{-- ══ TREE PPEPP + FILTER TABS ══ --}}
+
+@php
+    $grouped = collect($items)->groupBy(function($i){ return $i['ppepp_section'] ?? ($i->ppepp_section ?? ($i['category'] ?? ($i->category ?? 'other'))); });
+    $ppeppOrder = [
+        'penetapan' => 'PENETAPAN',
+        'pelaksanaan' => 'PELAKSANAAN',
+        'evaluasi' => 'EVALUASI',
+        'pengendalian' => 'PENGENDALIAN',
+        'peningkatan' => 'PENINGKATAN',
+    ];
+@endphp
+
+<div class="mb-4">
+    <h3 class="text-sm font-600 mb-2">Struktur PPEPP</h3>
+    <div class="bg-white border border-slate-100 rounded-lg p-3">
+        <ul class="text-sm space-y-2">
+            @foreach($ppeppOrder as $key => $label)
+                <li>
+                    <div class="font-600">{{ $label }}</div>
+                    <ul class="ml-4 mt-1 text-xs text-slate-600">
+                        @forelse($grouped[$key] ?? [] as $it)
+                            <li>- {{ $it['name'] ?? $it->name }}</li>
+                        @empty
+                            <li class="text-slate-400">- (Belum ada item)</li>
+                        @endforelse
+                    </ul>
+                </li>
+            @endforeach
+        </ul>
+    </div>
+
+    <div class="mt-3">
+        <button @click="document.getElementById('ppepp-new-modal').classList.remove('hidden')"
+            class="text-sm bg-emerald-600 text-white px-3 py-1.5 rounded-lg">Tambah Item PPEPP</button>
+    </div>
+
+    <div id="ppepp-new-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+        <div class="bg-white rounded-lg w-full max-w-md p-4">
+            <div class="flex items-center justify-between mb-3">
+                <h4 class="font-600">Tambah Item PPEPP</h4>
+                <button @click="document.getElementById('ppepp-new-modal').classList.add('hidden')" class="text-slate-400">&times;</button>
+            </div>
+            <form action="{{ route('criteria.items.store', $criterion->order_number) }}" method="POST">
+                @csrf
+                <div class="mb-2">
+                    <label class="text-xs">Nama Item</label>
+                    <input name="name" required class="w-full border rounded px-3 py-2 text-sm" />
+                </div>
+                <div class="mb-2">
+                    <label class="text-xs">Deskripsi (opsional)</label>
+                    <textarea name="description" class="w-full border rounded px-3 py-2 text-sm"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="text-xs">Kategori PPEPP</label>
+                    <select name="ppepp_section" required class="w-full border rounded px-3 py-2 text-sm">
+                        <option value="penetapan">Penetapan</option>
+                        <option value="pelaksanaan">Pelaksanaan</option>
+                        <option value="evaluasi">Evaluasi</option>
+                        <option value="pengendalian">Pengendalian</option>
+                        <option value="peningkatan">Peningkatan</option>
+                    </select>
+                </div>
+                <div class="flex gap-2 justify-end">
+                    <button type="button" @click="document.getElementById('ppepp-new-modal').classList.add('hidden')" class="px-3 py-1.5 border rounded">Batal</button>
+                    <button type="submit" class="px-3 py-1.5 bg-emerald-600 text-white rounded">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+
 <div x-data="{ activeTab: 'all' }" class="mb-4">
     <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl w-fit">
         @foreach([['val'=>'all','label'=>'Semua'],['val'=>'input','label'=>'Input'],['val'=>'process','label'=>'Proses'],['val'=>'output','label'=>'Output'],['val'=>'outcome','label'=>'Outcome']] as $tab)
@@ -123,11 +195,16 @@ $pct = $criterion->progressPercentage ?? 67;
                     default          => 'Kosong',
                 };
                 $catLabel = match($item['category'] ?? $item->category) {
-                    'input'   => ['Input',   'bg-slate-100 text-slate-600'],
-                    'process' => ['Proses',  'bg-blue-50 text-blue-600'],
-                    'output'  => ['Output',  'bg-green-50 text-green-600'],
-                    'outcome' => ['Outcome', 'bg-purple-50 text-purple-600'],
-                    default   => ['—', 'bg-slate-100 text-slate-500'],
+                    'input'       => ['Input',   'bg-slate-100 text-slate-600'],
+                    'process'     => ['Proses',  'bg-blue-50 text-blue-600'],
+                    'output'      => ['Output',  'bg-green-50 text-green-600'],
+                    'outcome'     => ['Outcome', 'bg-purple-50 text-purple-600'],
+                    'penetapan'   => ['Penetapan', 'bg-slate-100 text-slate-600'],
+                    'pelaksanaan' => ['Pelaksanaan', 'bg-blue-50 text-blue-600'],
+                    'evaluasi'    => ['Evaluasi', 'bg-yellow-50 text-amber-700'],
+                    'pengendalian'=> ['Pengendalian', 'bg-rose-50 text-rose-700'],
+                    'peningkatan' => ['Peningkatan', 'bg-teal-50 text-teal-700'],
+                    default       => ['—', 'bg-slate-100 text-slate-500'],
                 };
             @endphp
 

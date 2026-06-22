@@ -11,6 +11,7 @@ class DocumentItem extends Model
         'name',
         'description',
         'category',
+        'ppepp_section',
         'is_required',
         'sort_order',
     ];

@@ -13,15 +13,16 @@ class DatabaseSeeder extends Seeder
     /**
      * Seed the application's database.
      */
-   public function run(): void
-{
-    // URUTAN INI PENTING — jangan dibalik!
-    // Roles harus ada sebelum Users bisa dibuat
-    $this->call([
-        RolesSeeder::class,
-        AdminUserSeeder::class,
-        CriteriaSeeder::class,
-        DocumentItemsSeeder::class,
-    ]);
-}
+    public function run(): void
+    {
+        // URUTAN INI PENTING — jangan dibalik!
+        // Roles harus ada sebelum Users bisa dibuat
+        $this->call([
+            RolesSeeder::class,
+            AdminUserSeeder::class,
+            CriteriaSeeder::class,
+            PpeppMasterSeeder::class,
+            DocumentItemsSeeder::class,
+        ]);
+    }
 }

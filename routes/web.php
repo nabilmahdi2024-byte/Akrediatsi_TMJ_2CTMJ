@@ -28,10 +28,20 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/criteria/{criterion}', [CriterionController::class, 'show'])
         ->name('criteria.show');
 
+    // PPEPP item CRUD
+    Route::post('/criteria/{criterion}/items', [\App\Http\Controllers\PpeppController::class, 'store'])
+        ->name('criteria.items.store');
+    Route::patch('/items/{documentItem}', [\App\Http\Controllers\PpeppController::class, 'update'])
+        ->name('criteria.items.update');
+    Route::delete('/items/{documentItem}', [\App\Http\Controllers\PpeppController::class, 'destroy'])
+        ->name('criteria.items.destroy');
+
     // Dokumen
     Route::prefix('documents')->name('documents.')->group(function () {
         Route::get('/',                          [DocumentController::class, 'index'])   ->name('index');
         Route::get('/all',                       [DocumentController::class, 'allDocuments']) ->name('all');
+        Route::post('/clear-all',                [DocumentController::class, 'clearAll']) ->name('clearAll');
+        Route::post('/clear-all-items',          [DocumentController::class, 'clearAllItems']) ->name('clearAllItems');
         Route::post('/{documentItem}/upload',    [DocumentController::class, 'upload'])  ->name('upload');
         Route::delete('/{document}',             [DocumentController::class, 'destroy']) ->name('destroy');
         Route::post('/import',                   [DocumentController::class, 'import'])  ->name('import');

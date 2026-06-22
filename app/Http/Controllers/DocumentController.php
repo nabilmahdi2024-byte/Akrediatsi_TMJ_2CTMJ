@@ -79,6 +79,65 @@ class DocumentController extends Controller
         return back()->with('success', 'Dokumen berhasil dihapus.');
     }
 
+    public function clearAll(Request $request)
+    {
+        if (!auth()->user()->hasRole('coordinator')) {
+            abort(403, 'Akses ditolak.');
+        }
+
+        $deletedCount = 0;
+        Document::chunkById(100, function ($documents) use (&$deletedCount) {
+            foreach ($documents as $document) {
+                if (Storage::disk('local')->exists($document->file_path)) {
+                    Storage::disk('local')->delete($document->file_path);
+                }
+                $deletedCount++;
+            }
+        });
+
+        Document::query()->delete();
+
+        ActivityLog::create([
+            'user_id'     => auth()->id(),
+            'action'      => 'clear_all_documents',
+            'description' => "Hapus semua dokumen ($deletedCount item)",
+            'ip_address'  => $request->ip(),
+            'created_at'  => now(),
+        ]);
+
+        return back()->with('success', "Semua dokumen berhasil dihapus. Total: {$deletedCount} file.");
+    }
+
+    public function clearAllItems(Request $request)
+    {
+        if (!auth()->user()->hasRole('coordinator')) {
+            abort(403, 'Akses ditolak.');
+        }
+
+        $deletedFileCount = 0;
+        Document::chunkById(100, function ($documents) use (&$deletedFileCount) {
+            foreach ($documents as $document) {
+                if (Storage::disk('local')->exists($document->file_path)) {
+                    Storage::disk('local')->delete($document->file_path);
+                }
+                $deletedFileCount++;
+            }
+        });
+
+        $itemCount = DocumentItem::count();
+        DocumentItem::query()->delete();
+
+        ActivityLog::create([
+            'user_id'     => auth()->id(),
+            'action'      => 'clear_all_document_items',
+            'description' => "Hapus semua daftar dokumen ({$itemCount} item, {$deletedFileCount} file)",
+            'ip_address'  => $request->ip(),
+            'created_at'  => now(),
+        ]);
+
+        return back()->with('success', "Semua daftar dokumen berhasil dihapus. Total: {$itemCount} item dan {$deletedFileCount} file.");
+    }
+
     public function import(Request $request)
     {
         $request->validate([

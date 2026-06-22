@@ -61,7 +61,7 @@
         </div>
 
         <div class="relative z-10 flex-1">
-            <p class="text-blue text-xs uppercase tracking-widest mb-3 font-500">Panduan 6 Kriteria BAN-PT</p>
+            <p class="text-blue text-xs uppercase tracking-widest mb-3 font-500">Panduan 6 Kriteria LAM INFOKOM</p>
 
             <div class="space-y-2">
                 @php
