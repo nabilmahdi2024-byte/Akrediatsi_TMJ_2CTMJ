@@ -81,21 +81,6 @@
                 </div>
             </div>
         </div>
-
-        <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:justify-end">
-            <form action="{{ route('documents.clearAll') }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus semua isi dokumen dari semua kriteria? Proses ini tidak dapat dibatalkan.');">
-                @csrf
-                <button type="submit" class="inline-flex items-center justify-center rounded-2xl bg-orange-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-orange-700">
-                    Hapus Semua Dokumen
-                </button>
-            </form>
-            <form action="{{ route('documents.clearAllItems') }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus semua daftar dokumen dari setiap kriteria? Proses ini akan menghapus semua item daftar dokumen dan file terkait.');">
-                @csrf
-                <button type="submit" class="inline-flex items-center justify-center rounded-2xl bg-red-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-red-700">
-                    Hapus Semua Daftar Dokumen
-                </button>
-            </form>
-        </div>
     </section>
 
     {{-- ══ CRITICAL NOTICE ══ --}}

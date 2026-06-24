@@ -235,7 +235,7 @@ class DocumentItemsSeeder extends Seeder
             'sort_order'   => 6,
         ],
 
-        // ── Kriteria 6: Diferensiasi Misi ─────────────────────────
+        // ── Kriteria 6: Visi dan Misi Prodi dan UPPS ─────────────────────────
         [
             'criterion_id' => $criteria[6],
             'name'         => 'Dokumen Penyelarasan Misi (Alignment Misi)',

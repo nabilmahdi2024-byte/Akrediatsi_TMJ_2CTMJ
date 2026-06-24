@@ -51,9 +51,7 @@
 
         {{-- Logo --}}
         <div class="flex items-center gap-3 mb-6 relative z-10">
-            <div class="w-9 h-9 bg-white/10 rounded-xl flex items-center justify-center">
-                <i class="ti ti-award text-blue text-lg"></i>
-            </div>
+            <img src="{{ asset('images/images.png') }}" alt="Logo" class="w-9 h-9 object-contain">
             <div>
                 <div class="font-heading font-600 text-blue text-base">AccreditTrack</div>
                 <div class="text-xs text-blue">Sistem Manajemen Akreditasi</div>
@@ -69,9 +67,9 @@
                         ['num'=>'1','name'=>'Budaya Mutu','desc'=>'SPMI, PPEPP, Audit Mutu','color'=>'text-green-100','bg'=>'bg-green-400'],
                         ['num'=>'2','name'=>'Relevansi Pendidikan','desc'=>'OBE, CPL, Tracer Study','color'=>'text-blue-100','bg'=>'bg-blue-400'],
                         ['num'=>'3','name'=>'Relevansi Penelitian','desc'=>'LKPS, SINTA, Scopus, HKI','color'=>'text-purple-100','bg'=>'bg-purple-400'],
-                        ['num'=>'4','name'=>'Relevansi PkM','desc'=>'Mitra, Luaran, Dampak','color'=>'text-amber-100','bg'=>'bg-amber-400'],
+                        ['num'=>'4','name'=>'Relevansi PkM','desc'=>'Mitra, Luaran, Jurnal/Prosiding, Hak Cipta','color'=>'text-amber-100','bg'=>'bg-amber-400'],
                         ['num'=>'5','name'=>'Akuntabilitas','desc'=>'Tata kelola, KAP, PDDIKTI','color'=>'text-red-100','bg'=>'bg-red-400'],
-                        ['num'=>'6','name'=>'Diferensiasi Misi','desc'=>'Kekhasan & keunggulan prodi','color'=>'text-teal-100','bg'=>'bg-teal-400'],
+                        ['num'=>'6','name'=>'Visi dan Misi Prodi dan UPPS','desc'=>'Visi, misi, dan peran program studi dalam UPPS','color'=>'text-teal-100','bg'=>'bg-teal-400'],
                     ];
                 @endphp
 

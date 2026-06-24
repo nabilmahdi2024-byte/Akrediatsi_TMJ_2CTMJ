@@ -104,7 +104,7 @@
                     ['id'=>3,'name'=>'Relevansi Penelitian','icon'=>'ti-microscope',        'color'=>'#7F77DD','bg'=>'bg-purple-50','text'=>'text-purple-700','border'=>'border-purple-100','pct'=>33,'uploaded'=>2,'draft'=>0,'revision'=>1,'empty'=>3,'total'=>6],
                     ['id'=>4,'name'=>'Relevansi PkM',      'icon'=>'ti-building-community','color'=>'#BA7517','bg'=>'bg-amber-50', 'text'=>'text-amber-700','border'=>'border-amber-100',  'pct'=>33,'uploaded'=>2,'draft'=>1,'revision'=>0,'empty'=>3,'total'=>6],
                     ['id'=>5,'name'=>'Akuntabilitas',      'icon'=>'ti-shield-check',      'color'=>'#D85A30','bg'=>'bg-red-50',   'text'=>'text-red-700',  'border'=>'border-red-100',    'pct'=>17,'uploaded'=>1,'draft'=>0,'revision'=>2,'empty'=>3,'total'=>6],
-                    ['id'=>6,'name'=>'Diferensiasi Misi',  'icon'=>'ti-star',              'color'=>'#1D9E75','bg'=>'bg-teal-50',  'text'=>'text-teal-700', 'border'=>'border-teal-100',   'pct'=>20,'uploaded'=>1,'draft'=>1,'revision'=>0,'empty'=>3,'total'=>5],
+                    ['id'=>6,'name'=>'Visi dan Misi Prodi dan UPPS',  'icon'=>'ti-star',              'color'=>'#1D9E75','bg'=>'bg-teal-50',  'text'=>'text-teal-700', 'border'=>'border-teal-100',   'pct'=>20,'uploaded'=>1,'draft'=>1,'revision'=>0,'empty'=>3,'total'=>5],
                 ];
                 // Jika ada data dari controller, pakai $criteria, jika tidak pakai dummy
                 if(isset($criteria)) {

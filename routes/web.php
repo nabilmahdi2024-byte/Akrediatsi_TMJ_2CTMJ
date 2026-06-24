@@ -6,6 +6,9 @@ use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\LkpsController;
+use App\Http\Controllers\LedSectionController;
+use App\Http\Controllers\VisionMissionController;
 use Illuminate\Support\Facades\Route;
 
 // ── Public: Auth routes ─────────────────────────────────
@@ -69,5 +72,28 @@ Route::middleware(['auth'])->group(function () {
         Route::patch('/profile',     [AccountController::class, 'updateProfile']) ->name('profile.update');
         Route::delete('/{user}',     [AccountController::class, 'destroy'])       ->name('destroy');
     });
+
+    // LKPS utama
+    Route::prefix('lkps')->name('lkps.')->group(function () {
+        Route::get('/', [LkpsController::class, 'index'])->name('index');
+        Route::get('/{section}/create', [LkpsController::class, 'create'])->name('create');
+        Route::post('/{section}', [LkpsController::class, 'store'])->name('store');
+        Route::get('/{section}/{entry}/edit', [LkpsController::class, 'edit'])->name('edit');
+        Route::put('/{section}/{entry}', [LkpsController::class, 'update'])->name('update');
+        Route::delete('/{section}/{entry}', [LkpsController::class, 'destroy'])->name('destroy');
+        Route::get('/{section}', [LkpsController::class, 'sectionIndex'])->name('section.index');
+    });
+
+    // LED sub poin
+    Route::prefix('led')->name('led.')->group(function () {
+        Route::get('/', [LedSectionController::class, 'index'])->name('index');
+        Route::get('/{criterion}/edit', [LedSectionController::class, 'edit'])->name('edit');
+        Route::put('/{criterion}', [LedSectionController::class, 'update'])->name('update');
+        Route::delete('/{criterion}', [LedSectionController::class, 'destroy'])->name('destroy');
+    });
+
+    // Visi & Misi Prodi dan UPPS
+    Route::get('/visi-misi', [VisionMissionController::class, 'edit'])->name('vision-mission.edit');
+    Route::put('/visi-misi', [VisionMissionController::class, 'update'])->name('vision-mission.update');
 
 });

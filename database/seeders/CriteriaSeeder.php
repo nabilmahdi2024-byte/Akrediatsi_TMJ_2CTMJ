@@ -50,8 +50,8 @@ class CriteriaSeeder extends Seeder
         ],
         [
             'order_number' => 6,
-            'name'         => 'Diferensiasi Misi',
-            'description'  => 'Kekhasan prodi, keunggulan lokal, dan rekognisi eksternal.',
+            'name'         => 'Visi dan Misi Prodi dan UPPS',
+            'description'  => 'Visi dan misi prodi serta peran UPPS dalam program studi.',
             'color_hex'    => '#1D9E75',
             'icon'         => 'ti-star',
         ],

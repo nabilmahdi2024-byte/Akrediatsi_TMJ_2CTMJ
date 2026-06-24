@@ -103,9 +103,27 @@ $pct = $criterion->progressPercentage ?? 67;
             @foreach($ppeppOrder as $key => $label)
                 <li>
                     <div class="font-600">{{ $label }}</div>
-                    <ul class="ml-4 mt-1 text-xs text-slate-600">
+                    <ul class="ml-4 mt-1 text-xs text-slate-600 space-y-1">
                         @forelse($grouped[$key] ?? [] as $it)
-                            <li>- {{ $it['name'] ?? $it->name }}</li>
+                            <li class="flex items-center justify-between group">
+                                <span>- {{ $it['name'] ?? $it->name }}</span>
+                                <div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <button
+                                        type="button"
+                                        @click="document.getElementById('ppepp-edit-modal-{{ $it['id'] ?? $it->id }}').classList.remove('hidden')"
+                                        class="text-blue-600 hover:text-blue-800 text-xs px-2 py-0.5 rounded hover:bg-blue-50">
+                                        Edit
+                                    </button>
+                                    <form action="{{ route('criteria.items.destroy', $it['id'] ?? $it->id) }}" method="POST" class="inline"
+                                        onsubmit="return confirm('Hapus item PPEPP ini? Tindakan ini tidak dapat dibatalkan.')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="text-red-600 hover:text-red-800 text-xs px-2 py-0.5 rounded hover:bg-red-50">
+                                            Hapus
+                                        </button>
+                                    </form>
+                                </div>
+                            </li>
                         @empty
                             <li class="text-slate-400">- (Belum ada item)</li>
                         @endforelse
@@ -153,6 +171,46 @@ $pct = $criterion->progressPercentage ?? 67;
             </form>
         </div>
     </div>
+
+    {{-- Edit modals untuk setiap item PPEPP --}}
+    @foreach($grouped as $section => $sectionItems)
+        @foreach($sectionItems as $it)
+        <div id="ppepp-edit-modal-{{ $it['id'] ?? $it->id }}" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+            <div class="bg-white rounded-lg w-full max-w-md p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h4 class="font-600">Edit Item PPEPP</h4>
+                    <button @click="document.getElementById('ppepp-edit-modal-{{ $it['id'] ?? $it->id }}').classList.add('hidden')" class="text-slate-400">&times;</button>
+                </div>
+                <form action="{{ route('criteria.items.update', $it['id'] ?? $it->id) }}" method="POST">
+                    @csrf
+                    @method('PATCH')
+                    <div class="mb-2">
+                        <label class="text-xs">Nama Item</label>
+                        <input name="name" value="{{ $it['name'] ?? $it->name }}" required class="w-full border rounded px-3 py-2 text-sm" />
+                    </div>
+                    <div class="mb-2">
+                        <label class="text-xs">Deskripsi (opsional)</label>
+                        <textarea name="description" class="w-full border rounded px-3 py-2 text-sm">{{ $it['description'] ?? $it->description ?? '' }}</textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-xs">Kategori PPEPP</label>
+                        <select name="ppepp_section" required class="w-full border rounded px-3 py-2 text-sm">
+                            <option value="penetapan" {{ ($it['ppepp_section'] ?? $it->ppepp_section) === 'penetapan' ? 'selected' : '' }}>Penetapan</option>
+                            <option value="pelaksanaan" {{ ($it['ppepp_section'] ?? $it->ppepp_section) === 'pelaksanaan' ? 'selected' : '' }}>Pelaksanaan</option>
+                            <option value="evaluasi" {{ ($it['ppepp_section'] ?? $it->ppepp_section) === 'evaluasi' ? 'selected' : '' }}>Evaluasi</option>
+                            <option value="pengendalian" {{ ($it['ppepp_section'] ?? $it->ppepp_section) === 'pengendalian' ? 'selected' : '' }}>Pengendalian</option>
+                            <option value="peningkatan" {{ ($it['ppepp_section'] ?? $it->ppepp_section) === 'peningkatan' ? 'selected' : '' }}>Peningkatan</option>
+                        </select>
+                    </div>
+                    <div class="flex gap-2 justify-end">
+                        <button type="button" @click="document.getElementById('ppepp-edit-modal-{{ $it['id'] ?? $it->id }}').classList.add('hidden')" class="px-3 py-1.5 border rounded">Batal</button>
+                        <button type="submit" class="px-3 py-1.5 bg-blue-600 text-white rounded">Perbarui</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        @endforeach
+    @endforeach
 
 </div>
 

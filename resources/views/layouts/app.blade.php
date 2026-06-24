@@ -91,9 +91,7 @@
     >
         {{-- Logo --}}
         <div class="flex items-center gap-3 px-4 py-4 border-b border-navy-800/50">
-            <div class="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                <i class="ti ti-award text-white text-lg"></i>
-            </div>
+            <img src="{{ asset('images/images.png') }}" alt="Logo" class="w-8 h-8 flex-shrink-0 object-contain">
             <div class="sb-label overflow-hidden whitespace-nowrap">
                 <div class="font-heading font-600 text-sm text-white leading-tight">AccreditTrack</div>
                 <div class="text-xs text-navy-200 leading-tight">Akreditasi Prodi</div>
@@ -131,31 +129,61 @@
                 <span class="sb-label whitespace-nowrap">Laporan & Ekspor</span>
             </a>
 
-            {{-- Divider --}}
-            <div class="my-2 border-t border-navy-800/50"></div>
-            <div class="sb-label text-xs text-navy-300 font-500 px-2 py-1 uppercase tracking-wider">6 Kriteria</div>
-
-            @php
-                $criteriaMenu = [
-                    ['order'=>1,'name'=>'Budaya Mutu',        'icon'=>'ti-medal',              'color'=>'text-green-300'],
-                    ['order'=>2,'name'=>'Rel. Pendidikan',    'icon'=>'ti-school',              'color'=>'text-blue-300'],
-                    ['order'=>3,'name'=>'Rel. Penelitian',    'icon'=>'ti-microscope',          'color'=>'text-purple-300'],
-                    ['order'=>4,'name'=>'Rel. PkM',           'icon'=>'ti-building-community',  'color'=>'text-amber-300'],
-                    ['order'=>5,'name'=>'Akuntabilitas',      'icon'=>'ti-shield-check',        'color'=>'text-red-300'],
-                    ['order'=>6,'name'=>'Diferensiasi Misi', 'icon'=>'ti-star',                'color'=>'text-teal-300'],
-                ];
-            @endphp
-
-            @foreach($criteriaMenu as $cm)
-            <a href="{{ route('criteria.show', $cm['order']) }}" @class([
+            <a href="{{ route('lkps.index') }}" @class([
                 'flex items-center gap-3 px-2 py-2 rounded-lg transition-colors text-sm',
-                'bg-white/15 text-white font-500' => request()->is('criteria/'.$cm['order'].'*'),
-                'text-navy-200 hover:bg-white/10 hover:text-white' => !request()->is('criteria/'.$cm['order'].'*'),
+                'bg-white/15 text-white font-500' => request()->routeIs('lkps.*'),
+                'text-navy-200 hover:bg-white/10 hover:text-white' => !request()->routeIs('lkps.*'),
             ])>
-                <i class="ti {{ $cm['icon'] }} text-lg flex-shrink-0 {{ $cm['color'] }}"></i>
-                <span class="sb-label whitespace-nowrap">{{ $cm['name'] }}</span>
+                <i class="ti ti-table text-lg flex-shrink-0"></i>
+                <span class="sb-label whitespace-nowrap">LKPS</span>
             </a>
-            @endforeach
+
+            {{-- LED dengan submenu 6 Kriteria --}}
+            <div x-data="{ ledOpen: @if(request()->routeIs('led.*') || request()->routeIs('criteria.*') || request()->routeIs('vision-mission.*')) true @else false @endif }" class="space-y-0.5">
+                <button @click="ledOpen = !ledOpen" @class([
+                    'w-full flex items-center gap-3 px-2 py-2 rounded-lg transition-colors text-sm',
+                    'bg-white/15 text-white font-500' => request()->routeIs('led.*'),
+                    'text-navy-200 hover:bg-white/10 hover:text-white' => !request()->routeIs('led.*'),
+                ])>
+                    <i class="ti ti-file-text text-lg flex-shrink-0"></i>
+                    <span class="sb-label whitespace-nowrap flex-1 text-left">LED</span>
+                    <i class="ti ti-chevron-down text-sm flex-shrink-0 transition-transform" :class="{ 'rotate-180': ledOpen }"></i>
+                </button>
+
+                {{-- Submenu LED --}}
+                <div x-show="ledOpen" x-transition class="pl-2 space-y-0.5">
+                    <a href="{{ route('led.index') }}" @class([
+                        'flex items-center gap-3 px-2 py-2 rounded-lg transition-colors text-sm',
+                        'bg-white/15 text-white font-500' => request()->routeIs('led.index'),
+                        'text-navy-200 hover:bg-white/10 hover:text-white' => !request()->routeIs('led.index'),
+                    ])>
+                        <i class="ti ti-list text-lg flex-shrink-0"></i>
+                        <span class="sb-label whitespace-nowrap">Ringkasan LED</span>
+                    </a>
+
+                    @php
+                        $criteriaMenu = [
+                            ['order'=>1,'name'=>'Budaya Mutu',        'icon'=>'ti-medal',              'color'=>'text-green-300'],
+                            ['order'=>2,'name'=>'Rel. Pendidikan',    'icon'=>'ti-school',              'color'=>'text-blue-300'],
+                            ['order'=>3,'name'=>'Rel. Penelitian',    'icon'=>'ti-microscope',          'color'=>'text-purple-300'],
+                            ['order'=>4,'name'=>'Rel. PkM',           'icon'=>'ti-building-community',  'color'=>'text-amber-300'],
+                            ['order'=>5,'name'=>'Akuntabilitas',      'icon'=>'ti-shield-check',        'color'=>'text-red-300'],
+                            ['order'=>6,'name'=>'Visi dan Misi Prodi dan UPPS', 'icon'=>'ti-star',                'color'=>'text-teal-300'],
+                        ];
+                    @endphp
+
+                    @foreach($criteriaMenu as $cm)
+                    <a href="{{ $cm['order'] === 6 ? route('vision-mission.edit') : route('criteria.show', $cm['order']) }}" @class([
+                        'flex items-center gap-3 px-2 py-2 rounded-lg transition-colors text-sm',
+                        'bg-white/15 text-white font-500' => $cm['order'] === 6 ? request()->routeIs('vision-mission.*') : request()->is('criteria/'.$cm['order'].'*'),
+                        'text-navy-200 hover:bg-white/10 hover:text-white' => $cm['order'] === 6 ? !request()->routeIs('vision-mission.*') : !request()->is('criteria/'.$cm['order'].'*'),
+                    ])>
+                        <i class="ti {{ $cm['icon'] }} text-lg flex-shrink-0 {{ $cm['color'] }}"></i>
+                        <span class="sb-label whitespace-nowrap">K{{ $cm['order'] }} - {{ $cm['name'] }}</span>
+                    </a>
+                    @endforeach
+                </div>
+            </div>
 
             <div class="my-2 border-t border-navy-800/50"></div>
             <div class="sb-label text-xs text-navy-300 font-500 px-2 py-1 uppercase tracking-wider">Akun</div>

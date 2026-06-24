@@ -54,7 +54,7 @@
                     ['id'=>3,'name'=>'Relevansi Penelitian','color'=>'#7F77DD','pct'=>33,'uploaded'=>2,'total'=>6,'icon'=>'ti-microscope'],
                     ['id'=>4,'name'=>'Relevansi PkM',      'color'=>'#BA7517','pct'=>33,'uploaded'=>2,'total'=>6,'icon'=>'ti-building-community'],
                     ['id'=>5,'name'=>'Akuntabilitas',      'color'=>'#D85A30','pct'=>17,'uploaded'=>1,'total'=>6,'icon'=>'ti-shield-check'],
-                    ['id'=>6,'name'=>'Diferensiasi Misi',  'color'=>'#1D9E75','pct'=>20,'uploaded'=>1,'total'=>5,'icon'=>'ti-star'],
+                    ['id'=>6,'name'=>'Visi dan Misi Prodi dan UPPS',  'color'=>'#1D9E75','pct'=>20,'uploaded'=>1,'total'=>5,'icon'=>'ti-star'],
                 ];
             @endphp
 
@@ -119,7 +119,7 @@
                     <label class="text-xs font-500 text-slate-600 mb-1.5 block">Target Kriteria</label>
                     <select name="criterion_id" class="w-full border border-slate-200 rounded-xl py-2.5 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-navy-200">
                         <option value="">— Semua kriteria —</option>
-                        @foreach([1=>'Budaya Mutu',2=>'Relevansi Pendidikan',3=>'Relevansi Penelitian',4=>'Relevansi PkM',5=>'Akuntabilitas',6=>'Diferensiasi Misi'] as $id => $name)
+                        @foreach([1=>'Budaya Mutu',2=>'Relevansi Pendidikan',3=>'Relevansi Penelitian',4=>'Relevansi PkM',5=>'Akuntabilitas',6=>'Visi dan Misi Prodi dan UPPS'] as $id => $name)
                         <option value="{{ $id }}">Kriteria {{ $id }} — {{ $name }}</option>
                         @endforeach
                     </select>

@@ -225,7 +225,7 @@ class PpeppMasterSeeder extends Seeder
                     'Optimalisasi Sistem Monitoring',
                 ],
             ],
-            6 => [ // C6 - Diferensiasi Misi
+            6 => [ // C6 - Visi dan Misi Prodi dan UPPS
                 'penetapan' => [
                     'Visi Keilmuan',
                     'Keunggulan Program Studi',
